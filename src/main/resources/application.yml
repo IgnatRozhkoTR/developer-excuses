@@ -27,23 +27,6 @@ api:
     retry-attempts: 2
     demo-status: DEGRADED
 
-datacenter:
-  locations:
-    - city: Almaty
-      region: kz-south
-      country: KZ
-    - city: Astana
-      region: kz-north
-      country: KZ
-    - city: Singapore
-      region: ap-southeast-1
-      country: SG
-    - city: Mumbai
-      region: ap-south-1
-      country: IN
-    - city: Tokyo
-      region: ap-northeast-1
-      country: JP
 
 time:
   friday-readonly-hour: 15
@@ -143,51 +126,6 @@ excuses:
         - "Coffee jitters making precise coding impossible"
 
 
-team:
-  default-size: 5
-  temperature:
-    default: 22.0
-    variation: 2.0
-
-weather:
-  temperatures:
-    snow: 0.0
-    rain: 15.0
-    storm: 18.0
-    extreme: 30.0
-    clear: 22.0
-    cloudy: 18.0
-
-excuse:
-  confidence:
-    weather-weight: 0.9
-    github-weight: 0.85
-    time-weight: 0.75
-    default-weight: 0.5
-  
-  selection:
-    weather-probability: 0.8
-    github-probability: 0.7
-    time-probability: 0.6
-  
-  severity:
-    weather:
-      extreme: 0.9
-      storm: 0.7
-      snow: 0.6
-      rain: 0.4
-      cloudy: 0.2
-    github:
-      major_outage: 0.8
-      partial_outage: 0.5
-      degraded: 0.3
-    time:
-      friday_afternoon: 0.7
-      weekend: 0.5
-      holiday: 0.6
-    conditions:
-      end_of_sprint: 0.4
-      coffee_empty: 0.5
 
 app:
   weather:
