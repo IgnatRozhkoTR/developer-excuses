@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: developer-excuses-test
+
+server:
+  port: 0
+
+api:
+  demo-mode: true
+  
+  weather:
+    demo-condition: CLEAR
+    
+  github:
+    demo-status: OPERATIONAL
+
+logging:
+  level:
+    root: WARN
+    com.epam.conference.excuses: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"
