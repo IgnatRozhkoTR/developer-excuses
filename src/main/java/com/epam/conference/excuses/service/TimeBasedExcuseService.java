@@ -10,7 +10,6 @@ import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 
 @Slf4j
 @Service
@@ -43,13 +42,6 @@ public class TimeBasedExcuseService {
         return isFridayAfternoon(now.getDayOfWeek(), now.toLocalTime());
     }
     
-    public String getTimeBasedContext() {
-        LocalDateTime now = LocalDateTime.now(clock);
-        DayType dayType = determineDayType();
-        
-        return "Current time: " + now.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME) + 
-               ", Day type: " + dayType.getValue();
-    }
     
     private boolean isFridayAfternoon(DayOfWeek dayOfWeek, LocalTime currentTime) {
         LocalTime fridayAfternoonStart = LocalTime.of(fridayReadonlyHour, 0);

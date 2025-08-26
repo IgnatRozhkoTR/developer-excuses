@@ -63,3 +63,7 @@ application-dev.yml
 *.pid
 *.tmp
 *.temp
+
+#Claude
+CLAUDE.md
+.claude/

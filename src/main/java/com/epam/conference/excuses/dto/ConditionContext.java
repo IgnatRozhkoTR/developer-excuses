@@ -30,14 +30,6 @@ public class ConditionContext {
     @JsonProperty("day_type")
     private DayType dayType;
     
-    @JsonProperty("is_end_of_sprint")
-    private boolean isEndOfSprint;
-    
-    @JsonProperty("temperature")
-    private Double temperature;
-    
-    @JsonProperty("team_size")
-    private Integer teamSize;
     
     @JsonProperty("coffee_level")
     private CoffeeLevel coffeeLevel;
