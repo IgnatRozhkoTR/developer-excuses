@@ -1,0 +1,202 @@
+spring:
+  application:
+    name: developer-excuses
+  
+  webflux:
+    base-path: /
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+api:
+  demo-mode: false
+  
+  weather:
+    base-url: https://api.openweathermap.org/data/2.5
+    api-key: ${OPENWEATHER_API_KEY:YOUR_OPENWEATHERMAP_API_KEY_HERE}
+    timeout-seconds: 5
+    retry-attempts: 2
+    demo-condition: CLEAR
+    
+  github:
+    base-url: https://www.githubstatus.com/api/v2
+    timeout-seconds: 5
+    retry-attempts: 2
+    demo-status: DEGRADED
+
+datacenter:
+  locations:
+    - city: Almaty
+      region: kz-south
+      country: KZ
+    - city: Astana
+      region: kz-north
+      country: KZ
+    - city: Singapore
+      region: ap-southeast-1
+      country: SG
+    - city: Mumbai
+      region: ap-south-1
+      country: IN
+    - city: Tokyo
+      region: ap-northeast-1
+      country: JP
+
+time:
+  friday-readonly-hour: 15
+  sprint-duration-days: 14
+  holiday-months:
+    - 12
+  maintenance-windows:
+    - start: "02:00"
+      end: "04:00"
+    - start: "23:00"
+      end: "01:00"
+
+excuses:
+  pools:
+    category:
+      deployment:
+        - "It worked in my Docker container"
+        - "The deployment script worked on my machine"
+        - "The CI/CD pipeline is having a moment"
+        - "We need to rollback to the previous rollback"
+        - "The kubernetes pods are in a rebellious phase"
+      bug:
+        - "That's not a bug, it's an undocumented feature"
+        - "It works on my machine"
+        - "Did you try turning it off and on again?"
+        - "It's a race condition that only happens in production"
+        - "The cosmic rays flipped a bit"
+      deadline:
+        - "The task was underestimated by exactly the amount of time we're late"
+        - "We're following agile methodology - deadlines are just suggestions"
+        - "The scope creep turned into scope gallop"
+        - "I thought you said next Friday"
+        - "Time zones are really confusing"
+      meeting:
+        - "I was in another meeting about this meeting"
+        - "Sorry I'm late, the previous meeting ran over"
+        - "Can we take this offline?"
+        - "I think you're on mute"
+        - "I have a hard stop in 5 minutes"
+      general:
+        - "The code is compiling"
+        - "It's a caching issue"
+        - "I'm blocked by dependencies"
+        - "Waiting for code review approval"
+        - "The tests are flaky"
+    
+    weather:
+      rain:
+        - "The rain is affecting our cloud services"
+        - "The internet tubes are waterlogged"
+        - "Rain always makes the servers sluggish"
+      storm:
+        - "Lightning caused a power surge in the datacenter"
+        - "The storm is creating electromagnetic interference"
+        - "The thunder scared the server hamsters"
+      clear:
+        - "The sun's radiation is interfering with the network"
+        - "Clear skies mean everyone's online causing congestion"
+        - "Solar flares are particularly strong today"
+    
+    github:
+      major_outage:
+        - "GitHub is down, can't push any code"
+        - "Major GitHub outage - development is blocked"
+      partial_outage:
+        - "GitHub is partially down, affecting our workflow"
+        - "GitHub Actions are failing due to partial outage"
+      degraded:
+        - "GitHub performance is degraded, slowing everything down"
+        - "Git operations are timing out"
+      operational:
+        - "GitHub says it's operational but clearly it's not"
+        - "Despite GitHub's status, something is definitely wrong"
+    
+    time:
+      friday_afternoon:
+        - "It's Read-Only Friday - no deployments allowed"
+        - "Friday afternoon deployments are career limiting moves"
+        - "This can wait until Monday, it's almost weekend"
+      weekday:
+        - "It's too early in the week for big changes"
+        - "Mid-week deployments affect productivity"
+        - "This needs to go through the CAB meeting first"
+    
+    coffee:
+      empty:
+        - "The coffee machine is broken and productivity has ceased"
+        - "Can't code without caffeine, it's a medical condition"
+        - "Coffee supply chain issues are affecting development velocity"
+      normal:
+        - "Coffee break required for optimal performance"
+        - "Need to refill coffee before tackling this issue"
+        - "Coffee quality is suboptimal today, affecting concentration"
+      full:
+        - "Too much coffee, hands shaking too much to type"
+        - "Caffeine overdose causing hyperactive debugging"
+        - "Coffee jitters making precise coding impossible"
+
+
+team:
+  default-size: 5
+  temperature:
+    default: 22.0
+    variation: 2.0
+
+weather:
+  temperatures:
+    snow: 0.0
+    rain: 15.0
+    storm: 18.0
+    extreme: 30.0
+    clear: 22.0
+    cloudy: 18.0
+
+excuse:
+  confidence:
+    weather-weight: 0.9
+    github-weight: 0.85
+    time-weight: 0.75
+    default-weight: 0.5
+  
+  selection:
+    weather-probability: 0.8
+    github-probability: 0.7
+    time-probability: 0.6
+  
+  severity:
+    weather:
+      extreme: 0.9
+      storm: 0.7
+      snow: 0.6
+      rain: 0.4
+      cloudy: 0.2
+    github:
+      major_outage: 0.8
+      partial_outage: 0.5
+      degraded: 0.3
+    time:
+      friday_afternoon: 0.7
+      weekend: 0.5
+      holiday: 0.6
+    conditions:
+      end_of_sprint: 0.4
+      coffee_empty: 0.5
+
+app:
+  weather:
+    primary-location: Almaty
+
+logging:
+  level:
+    root: ERROR
+    com.epam.conference.excuses: ERROR
+    org.springframework: ERROR
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"
