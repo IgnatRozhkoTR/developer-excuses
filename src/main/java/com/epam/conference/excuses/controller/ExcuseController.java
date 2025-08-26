@@ -1,11 +1,10 @@
 package com.epam.conference.excuses.controller;
 
 import com.epam.conference.excuses.dto.ExcuseResponse;
-import com.epam.conference.excuses.model.ExcuseCategory;
+import com.epam.conference.excuses.enums.ExcuseCategory;
 import com.epam.conference.excuses.service.ExcuseService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,13 +23,8 @@ public class ExcuseController {
     public ResponseEntity<ExcuseResponse> getExcuse(
             @RequestParam(value = "category", required = false) ExcuseCategory category) {
 
-        try {
-            ExcuseResponse response = excuseService.generateExcuse(category);
-            return ResponseEntity.ok(response);
-        } catch (Exception error) {
-            log.error("Error generating excuse for category: {}", category, error);
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
+        ExcuseResponse response = excuseService.generateExcuse(category);
+        return ResponseEntity.ok(response);
     }
 
 }

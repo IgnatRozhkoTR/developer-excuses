@@ -1,6 +1,7 @@
 package com.epam.conference.excuses.context;
 
-import com.epam.conference.excuses.model.ExcuseCategory;
+import com.epam.conference.excuses.enums.ExcuseCategory;
+import com.epam.conference.excuses.enums.ExcuseSource;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,22 +15,15 @@ public class ExcuseContext {
     private ExcuseCategory requestedCategory;
     
     private List<ExcuseEntry> excuses = new ArrayList<>();
-    private Map<String, Object> conditions = new HashMap<>();
+    private Map<String, String> conditions = new HashMap<>();
     
-    public void addExcuse(String excuse, String source, int priority) {
-        excuses.add(new ExcuseEntry(excuse, source, priority));
+    public void addExcuse(String excuse, ExcuseSource source) {
+        excuses.add(new ExcuseEntry(excuse, source));
     }
     
-    public void addCondition(String key, Object value) {
-        conditions.put(key, value);
+    public void addConditions(Map<String, String> conditions) {
+        this.conditions.putAll(conditions);
     }
 
-    @Data
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class ExcuseEntry {
-        private String excuse;
-        private String source;
-        private int priority;
-    }
+    public record ExcuseEntry(String excuse, ExcuseSource source) {}
 }

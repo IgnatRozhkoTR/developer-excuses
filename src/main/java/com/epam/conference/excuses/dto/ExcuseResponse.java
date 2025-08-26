@@ -1,6 +1,6 @@
 package com.epam.conference.excuses.dto;
 
-import com.epam.conference.excuses.model.ExcuseCategory;
+import com.epam.conference.excuses.enums.ExcuseCategory;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 
 @Data
@@ -27,9 +27,8 @@ public class ExcuseResponse {
     private ExcuseCategory category;
     
     @JsonProperty("conditions")
-    private Map<String, Object> conditions;
+    private Map<String, List<String>> conditions;
     
-    @NotNull
-    @JsonProperty("timestamp")
-    private LocalDateTime timestamp;
+    @JsonProperty("alternativeExcuses")
+    private List<String> alternativeExcuses;
 }

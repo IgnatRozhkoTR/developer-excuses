@@ -1,10 +1,12 @@
-package com.epam.conference.excuses.client;
+package com.epam.conference.excuses.client.impl;
 
-import com.epam.conference.excuses.config.ApiProperties;
+import com.epam.conference.excuses.client.WeatherClient;
+import com.epam.conference.excuses.config.properties.ApiProperties;
 import com.epam.conference.excuses.dto.external.WeatherApiResponse;
-import com.epam.conference.excuses.model.WeatherCondition;
+import com.epam.conference.excuses.enums.WeatherCondition;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.client.RestClientException;
@@ -15,23 +17,20 @@ import java.net.URI;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class WeatherApiClient {
+@ConditionalOnProperty(name = "api.demo-mode", havingValue = "false", matchIfMissing = true)
+public class WeatherApiClientImpl implements WeatherClient {
     
     private static final String WEATHER_ENDPOINT = "/weather";
     
     private final RestTemplate weatherApiRestTemplate;
     private final ApiProperties apiProperties;
     
+    @Override
     public WeatherCondition getWeatherCondition(String city) {
-        
-        if (apiProperties.isDemoMode()) {
-            return apiProperties.getWeather().getDemoCondition();
-        }
-        
         try {
-            URI uri = UriComponentsBuilder.fromPath(WEATHER_ENDPOINT)
+            URI uri = UriComponentsBuilder.fromHttpUrl(apiProperties.weather().baseUrl() + WEATHER_ENDPOINT)
                 .queryParam("q", city)
-                .queryParam("appid", apiProperties.getWeather().getApiKey())
+                .queryParam("appid", apiProperties.weather().apiKey())
                 .queryParam("units", "metric")
                 .build()
                 .toUri();
@@ -62,7 +61,7 @@ public class WeatherApiClient {
         } else {
             log.error("Unexpected error calling Weather API", error);
         }
-        return WeatherCondition.CLEAR;
+        return WeatherCondition.EXTREME;
     }
     
 }

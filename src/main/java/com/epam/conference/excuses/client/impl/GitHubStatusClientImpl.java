@@ -1,10 +1,12 @@
-package com.epam.conference.excuses.client;
+package com.epam.conference.excuses.client.impl;
 
-import com.epam.conference.excuses.config.ApiProperties;
+import com.epam.conference.excuses.client.GitHubClient;
+import com.epam.conference.excuses.config.properties.ApiProperties;
 import com.epam.conference.excuses.dto.external.GitHubStatusResponse;
-import com.epam.conference.excuses.model.GitHubStatus;
+import com.epam.conference.excuses.enums.GitHubStatus;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.client.RestClientException;
@@ -13,21 +15,19 @@ import java.util.List;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class GitHubStatusClient {
+@ConditionalOnProperty(name = "api.demo-mode", havingValue = "false", matchIfMissing = true)
+public class GitHubStatusClientImpl implements GitHubClient {
     
-    private static final String STATUS_ENDPOINT = "/api/v2/summary.json";
+    private static final String STATUS_ENDPOINT = "/summary.json";
     
     private final RestTemplate githubApiRestTemplate;
     private final ApiProperties apiProperties;
     
+    @Override
     public GitHubStatus getGitHubStatus() {
-        
-        if (apiProperties.isDemoMode()) {
-            return apiProperties.getGithub().getDemoStatus();
-        }
-        
         try {
-            GitHubStatusResponse response = githubApiRestTemplate.getForObject(STATUS_ENDPOINT, GitHubStatusResponse.class);
+            String fullUrl = apiProperties.github().baseUrl() + STATUS_ENDPOINT;
+            GitHubStatusResponse response = githubApiRestTemplate.getForObject(fullUrl, GitHubStatusResponse.class);
             if (response == null) {
                 return GitHubStatus.OPERATIONAL;
             }
@@ -94,7 +94,7 @@ public class GitHubStatusClient {
         } else {
             log.error("Unexpected error calling GitHub Status API", error);
         }
-        return GitHubStatus.OPERATIONAL;
+        return GitHubStatus.MAJOR_OUTAGE;
     }
     
 }
