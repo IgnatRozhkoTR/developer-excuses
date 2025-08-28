@@ -18,8 +18,20 @@ public class ExcuseContextServiceImpl implements ExcuseContextService {
 
     @Override
     public ExcuseResponse buildResponse(ExcuseContext context) {
-        String selectedExcuse = selectBestExcuse(context);
-        List<String> alternativeExcuses = getAlternativeExcuses(context, selectedExcuse);
+
+        List<ExcuseEntry> excuses = context.getExcuses();
+        String selectedExcuse;
+        if (!excuses.isEmpty()) {
+             selectedExcuse = excuses.getLast().excuse();
+        } else {
+            selectedExcuse = "Technical difficulties prevented excuse generation";
+        }
+
+        List<String> alternativeExcuses = excuses.stream()
+                                                 .map(ExcuseEntry::excuse)
+                                                 .filter(Objects::nonNull)
+                                                 .filter(excuse -> !excuse.equals(selectedExcuse))
+                                                 .toList();
         ExcuseCategory category = context.getRequestedCategory() != null
                 ? context.getRequestedCategory()
                 : ExcuseCategory.GENERAL;
@@ -38,28 +50,6 @@ public class ExcuseContextServiceImpl implements ExcuseContextService {
                              .conditions(conditionsForResponse)
                              .alternativeExcuses(alternativeExcuses)
                              .build();
-    }
-
-    private String selectBestExcuse(ExcuseContext context) {
-        List<ExcuseEntry> excuses = context.getExcuses();
-        if (excuses.isEmpty()) {
-            return "Technical difficulties prevented excuse generation";
-        }
-
-    return excuses.getLast().excuse();
-    }
-
-    private List<String> getAlternativeExcuses(ExcuseContext context, String selectedExcuse) {
-        List<ExcuseEntry> excuses = context.getExcuses();
-        if (excuses.isEmpty()) {
-            return List.of();
-        }
-
-        return excuses.stream()
-                      .map(ExcuseEntry::excuse)
-                      .filter(Objects::nonNull)
-                      .filter(excuse -> !excuse.equals(selectedExcuse))
-                      .toList();
     }
 
 
