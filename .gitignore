@@ -65,5 +65,4 @@ application-dev.yml
 *.temp
 
 #Claude
-CLAUDE.md
 .claude/

@@ -48,12 +48,12 @@ public class ExcuseServiceImpl implements ExcuseService {
         ExcuseContext context = new ExcuseContext();
         context.setRequestedCategory(requestedCategory);
         
-        processWeatherExcuses(context);
-        processGitHubExcuses(context);
-        processTimeBasedExcuses(context);
-        processCoffeeExcuses(context);
         processDefaultExcuses(context);
-        
+        processWeatherExcuses(context);
+        processTimeBasedExcuses(context);
+        processGitHubExcuses(context);
+        processCoffeeExcuses(context);
+
         return contextService.buildResponse(context);
     }
     
@@ -98,7 +98,9 @@ public class ExcuseServiceImpl implements ExcuseService {
                 if (weather.isExtreme()) {
                     String location = worstWeather.getKey();
                     String excuse = poolService.getWeatherExcuse(weather).formatted(location);
-                    context.addExcuse(excuse, ExcuseSource.WEATHER);
+                    ExcuseCategory category = context.getRequestedCategory();
+                    boolean isRelevant = category == ExcuseCategory.DEPLOYMENT || category == ExcuseCategory.BUG;
+                    context.addExcuse(excuse, ExcuseSource.WEATHER, isRelevant);
                 }
             }
             context.addConditions(conditions);
@@ -165,7 +167,9 @@ public class ExcuseServiceImpl implements ExcuseService {
             
             ExcuseResult result = new ExcuseResult(excuse, conditions);
             if (result.hasExcuse()) {
-                context.addExcuse(result.excuse(), ExcuseSource.GITHUB);
+                ExcuseCategory category = context.getRequestedCategory();
+                boolean isRelevant = category == ExcuseCategory.DEPLOYMENT || category == ExcuseCategory.BUG;
+                context.addExcuse(result.excuse(), ExcuseSource.GITHUB, isRelevant);
             }
             context.addConditions(result.conditions());
         } catch (Exception e) {
@@ -219,7 +223,9 @@ public class ExcuseServiceImpl implements ExcuseService {
             }
             
             if (excuse != null) {
-                context.addExcuse(excuse, ExcuseSource.TIME_BASED);
+                ExcuseCategory category = context.getRequestedCategory();
+                boolean isRelevant = category == ExcuseCategory.DEPLOYMENT || category == ExcuseCategory.DEADLINE;
+                context.addExcuse(excuse, ExcuseSource.TIME_BASED, isRelevant);
             }
             context.addConditions(conditions);
             
@@ -256,7 +262,11 @@ public class ExcuseServiceImpl implements ExcuseService {
             }
             
             if (excuse != null) {
-                context.addExcuse(excuse, ExcuseSource.COFFEE);
+                ExcuseCategory category = context.getRequestedCategory();
+                boolean isRelevant = category == ExcuseCategory.BUG || 
+                                   category == ExcuseCategory.DEADLINE || 
+                                   category == ExcuseCategory.MEETING;
+                context.addExcuse(excuse, ExcuseSource.COFFEE, isRelevant);
             }
             context.addConditions(conditions);
             
@@ -290,7 +300,7 @@ public class ExcuseServiceImpl implements ExcuseService {
             
             ExcuseResult result = new ExcuseResult(excuse, conditions);
             if (result.hasExcuse()) {
-                context.addExcuse(result.excuse(), ExcuseSource.DEFAULT);
+                context.addExcuse(result.excuse(), ExcuseSource.DEFAULT, true);
             }
             context.addConditions(result.conditions());
         } catch (Exception e) {

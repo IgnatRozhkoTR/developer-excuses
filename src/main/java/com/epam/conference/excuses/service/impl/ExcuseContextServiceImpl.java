@@ -20,12 +20,7 @@ public class ExcuseContextServiceImpl implements ExcuseContextService {
     public ExcuseResponse buildResponse(ExcuseContext context) {
 
         List<ExcuseEntry> excuses = context.getExcuses();
-        String selectedExcuse;
-        if (!excuses.isEmpty()) {
-             selectedExcuse = excuses.getLast().excuse();
-        } else {
-            selectedExcuse = "Technical difficulties prevented excuse generation";
-        }
+        String selectedExcuse = selectPrimaryExcuse(excuses);
 
         List<String> alternativeExcuses = excuses.stream()
                                                  .map(ExcuseEntry::excuse)
@@ -52,5 +47,20 @@ public class ExcuseContextServiceImpl implements ExcuseContextService {
                              .build();
     }
 
+    private String selectPrimaryExcuse(List<ExcuseEntry> excuses) {
+        if (excuses.isEmpty()) {
+            return "Technical difficulties prevented excuse generation";
+        }
+        
+        List<ExcuseEntry> categoryMatchingExcuses = excuses.stream()
+            .filter(ExcuseEntry::categoryMatching)
+            .toList();
+        
+        if (!categoryMatchingExcuses.isEmpty()) {
+            return categoryMatchingExcuses.getLast().excuse();
+        }
+        
+        return excuses.getLast().excuse();
+    }
 
 }
