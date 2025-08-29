@@ -18,12 +18,16 @@ public class ExcuseContext {
     private Map<String, String> conditions = new HashMap<>();
     
     public void addExcuse(String excuse, ExcuseSource source) {
-        excuses.add(new ExcuseEntry(excuse, source));
+        excuses.add(new ExcuseEntry(excuse, source, false));
+    }
+    
+    public void addExcuse(String excuse, ExcuseSource source, boolean categoryMatching) {
+        excuses.add(new ExcuseEntry(excuse, source, categoryMatching));
     }
     
     public void addConditions(Map<String, String> conditions) {
         this.conditions.putAll(conditions);
     }
 
-    public record ExcuseEntry(String excuse, ExcuseSource source) {}
+    public record ExcuseEntry(String excuse, ExcuseSource source, boolean categoryMatching) {}
 }
