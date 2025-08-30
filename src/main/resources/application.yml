@@ -12,7 +12,7 @@ server:
     include-binding-errors: always
 
 api:
-  demo-mode: true
+  demo-mode: false
   
   weather:
     base-url: https://api.openweathermap.org/data/2.5
@@ -165,6 +165,16 @@ excuses:
         - "Major outage in %s datacenter - all services affected"
         - "Complete datacenter failure in %s region"
         - "Emergency failover from %s datacenter in progress"
+  
+  generation:
+    mode: genai  # Options: predefined, genai
+    api:
+      base-url: https://api.openai.com/v1  # LM Studio or https://api.openai.com/v1
+      api-key: ${OPEN_API_KEY:changeme}  # Any value for LM Studio, real key for OpenAI
+      reasoning-effort: minimal
+      model: gpt-5  # or gpt-5, gpt-4o-2024-08-06
+      temperature: 1
+      max-completion-tokens: 500
 
 weather:
   locations:

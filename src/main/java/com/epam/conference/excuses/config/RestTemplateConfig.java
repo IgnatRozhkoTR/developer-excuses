@@ -1,10 +1,12 @@
 package com.epam.conference.excuses.config;
 
 import com.epam.conference.excuses.config.properties.ApiProperties;
+import com.epam.conference.excuses.config.properties.GenAIProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpHeaders;
 import org.springframework.web.client.RestTemplate;
 
 @Configuration
@@ -12,6 +14,7 @@ import org.springframework.web.client.RestTemplate;
 public class RestTemplateConfig {
     
     private final ApiProperties apiProperties;
+    private final GenAIProperties genAIProperties;
     
     @Bean
     public RestTemplate weatherApiRestTemplate(RestTemplateBuilder builder) {
@@ -46,6 +49,16 @@ public class RestTemplateConfig {
             .rootUri(apiProperties.solar().baseUrl())
             .setConnectTimeout(java.time.Duration.ofSeconds(apiProperties.solar().timeoutSeconds()))
             .setReadTimeout(java.time.Duration.ofSeconds(apiProperties.solar().timeoutSeconds()))
+            .build();
+    }
+    
+    @Bean
+    public RestTemplate genAIRestTemplate(RestTemplateBuilder builder) {
+        return builder
+            .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + genAIProperties.api().apiKey())
+            .defaultHeader(HttpHeaders.CONTENT_TYPE, "application/json")
+            .setConnectTimeout(java.time.Duration.ofSeconds(30))
+            .setReadTimeout(java.time.Duration.ofSeconds(60))
             .build();
     }
 }

@@ -18,11 +18,12 @@ public class ExcuseOrchestrator {
     private final List<ExcuseContributor> contributors;
     private final ExcuseContextService contextService;
 
-    public ExcuseResponse orchestrate(ExcuseCategory requestedCategory) {
-        log.debug("Starting excuse orchestration for category: {}", requestedCategory);
+    public ExcuseResponse orchestrate(ExcuseCategory requestedCategory, String language) {
+        log.debug("Starting excuse orchestration for category: {} with language: {}", requestedCategory, language);
         
         ExcuseContext context = new ExcuseContext();
         context.setRequestedCategory(requestedCategory);
+        context.setLanguage(language);
 
         for (ExcuseContributor contributor : contributors) {
             contributor.contribute(context);

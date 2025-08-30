@@ -44,6 +44,7 @@ public class ExcuseContextServiceImpl implements ExcuseContextService {
                              .category(category)
                              .conditions(conditionsForResponse)
                              .alternativeExcuses(alternativeExcuses)
+                             .language(context.getLanguage())
                              .build();
     }
 

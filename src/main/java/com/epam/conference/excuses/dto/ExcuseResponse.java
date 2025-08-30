@@ -31,4 +31,7 @@ public class ExcuseResponse {
     
     @JsonProperty("alternativeExcuses")
     private List<String> alternativeExcuses;
+
+    @JsonProperty("language")
+    private String language;
 }

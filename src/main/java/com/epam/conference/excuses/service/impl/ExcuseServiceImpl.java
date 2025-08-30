@@ -16,7 +16,7 @@ public class ExcuseServiceImpl implements ExcuseService {
     private final ExcuseOrchestrator orchestrator;
     
     @Override
-    public ExcuseResponse generateExcuse(ExcuseCategory requestedCategory) {
-        return orchestrator.orchestrate(requestedCategory);
+    public ExcuseResponse generateExcuse(ExcuseCategory requestedCategory, String language) {
+        return orchestrator.orchestrate(requestedCategory, language);
     }
 }

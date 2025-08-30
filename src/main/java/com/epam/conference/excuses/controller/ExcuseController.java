@@ -21,7 +21,8 @@ public class ExcuseController {
 
     @GetMapping("/excuses")
     public ResponseEntity<ExcuseResponse> getExcuse(
-            @RequestParam(value = "category", required = false) ExcuseCategory category) {
-        return ResponseEntity.ok(excuseService.generateExcuse(category));
+            @RequestParam(value = "category", required = false) ExcuseCategory category,
+            @RequestParam(value = "language", required = false, defaultValue = "English") String language) {
+        return ResponseEntity.ok(excuseService.generateExcuse(category, language));
     }
 }

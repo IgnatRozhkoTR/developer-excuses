@@ -13,6 +13,7 @@ import java.util.*;
 @AllArgsConstructor
 public class ExcuseContext {
     private ExcuseCategory requestedCategory;
+    private String language = "English";
     
     private List<ExcuseEntry> excuses = new ArrayList<>();
     private Map<String, String> conditions = new HashMap<>();

@@ -20,7 +20,8 @@ public record ExcusePoolProperties(
     Map<CoffeeLevel, List<String>> coffee,
     Map<TimeCondition, List<String>> time,
     Map<SolarActivityLevel, List<String>> solar,
-    Map<DataCenterStatus, List<String>> datacenter
+    Map<DataCenterStatus, List<String>> datacenter,
+    GenAIProperties generation
 ) {
     public List<String> getByCategory(ExcuseCategory category) {
         return this.category().get(category);
