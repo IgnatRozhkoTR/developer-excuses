@@ -12,7 +12,7 @@ server:
     include-binding-errors: always
 
 api:
-  demo-mode: false
+  demo-mode: true
   
   weather:
     base-url: https://api.openweathermap.org/data/2.5
@@ -22,6 +22,16 @@ api:
     
   github:
     base-url: https://www.githubstatus.com/api/v2
+    timeout-seconds: 5
+    retry-attempts: 2
+  
+  google-cloud:
+    base-url: https://status.cloud.google.com
+    timeout-seconds: 5
+    retry-attempts: 2
+  
+  solar:
+    base-url: https://services.swpc.noaa.gov
     timeout-seconds: 5
     retry-attempts: 2
 
@@ -127,6 +137,34 @@ excuses:
         - "Too much coffee, hands shaking too much to type"
         - "Caffeine overdose causing hyperactive debugging"
         - "Coffee jitters making precise coding impossible"
+    
+    solar:
+      MINOR_STORM:
+        - "Solar flares are interfering with our satellite communication"
+        - "Geomagnetic disturbances are affecting network packets"
+        - "Minor solar storm is causing bit flips in memory"
+      MAJOR_STORM:
+        - "Major solar storm is disrupting all electronic systems"
+        - "Intense geomagnetic activity is causing server reboots"
+        - "Solar radiation is overwhelming our error correction"
+      SEVERE_STORM:
+        - "Severe space weather event has taken down half our infrastructure"
+        - "Extreme solar activity - all systems are in protective shutdown"
+        - "Carrington-level event detected, electronics are fried"
+    
+    datacenter:
+      DEGRADED:
+        - "The %s datacenter is experiencing degraded performance"
+        - "Service degradation detected in %s region"
+        - "Slow response times from %s datacenter"
+      PARTIAL_OUTAGE:
+        - "Partial outage affecting %s datacenter operations"
+        - "Multiple services down in %s region"
+        - "Connectivity issues to %s datacenter"
+      MAJOR_OUTAGE:
+        - "Major outage in %s datacenter - all services affected"
+        - "Complete datacenter failure in %s region"
+        - "Emergency failover from %s datacenter in progress"
 
 weather:
   locations:
@@ -135,6 +173,13 @@ weather:
     - London
     - New York
     - Tokyo
+
+datacenter:
+  regions:
+    - us-central1
+    - europe-west1
+    - asia-northeast1
+    - us-east1
 
 logging:
   level:

@@ -1,8 +1,10 @@
 package com.epam.conference.excuses.config.properties;
 
 import com.epam.conference.excuses.enums.CoffeeLevel;
+import com.epam.conference.excuses.enums.DataCenterStatus;
 import com.epam.conference.excuses.enums.ExcuseCategory;
 import com.epam.conference.excuses.enums.GitHubStatus;
+import com.epam.conference.excuses.enums.SolarActivityLevel;
 import com.epam.conference.excuses.enums.TimeCondition;
 import com.epam.conference.excuses.enums.WeatherCondition;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -16,7 +18,9 @@ public record ExcusePoolProperties(
     Map<WeatherCondition, List<String>> weather,
     Map<GitHubStatus, List<String>> github,
     Map<CoffeeLevel, List<String>> coffee,
-    Map<TimeCondition, List<String>> time
+    Map<TimeCondition, List<String>> time,
+    Map<SolarActivityLevel, List<String>> solar,
+    Map<DataCenterStatus, List<String>> datacenter
 ) {
     public List<String> getByCategory(ExcuseCategory category) {
         return this.category().get(category);
@@ -36,5 +40,13 @@ public record ExcusePoolProperties(
 
     public List<String> getByCoffee(CoffeeLevel level) {
         return this.coffee().get(level);
+    }
+    
+    public List<String> getBySolar(SolarActivityLevel level) {
+        return this.solar().get(level);
+    }
+
+    public List<String> getByDataCenter(DataCenterStatus status) {
+        return this.datacenter().get(status);
     }
 }

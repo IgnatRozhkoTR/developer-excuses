@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.Set;
 
 @Component
-@Order(50)
+@Order(20)
 @RequiredArgsConstructor
 @Slf4j
 public class DefaultExcuseContributor implements ExcuseContributor {

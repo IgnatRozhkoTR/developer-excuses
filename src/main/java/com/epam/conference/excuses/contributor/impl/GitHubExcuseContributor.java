@@ -19,7 +19,7 @@ import static com.epam.conference.excuses.enums.GitHubStatus.OPERATIONAL;
 
 @Slf4j
 @Component
-@Order(20)
+@Order(40)
 @RequiredArgsConstructor
 public class GitHubExcuseContributor implements ExcuseContributor {
 

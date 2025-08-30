@@ -5,5 +5,7 @@ public enum ExcuseSource {
     GITHUB,
     TIME_BASED,
     COFFEE,
+    SOLAR,
+    DATACENTER,
     DEFAULT
 }

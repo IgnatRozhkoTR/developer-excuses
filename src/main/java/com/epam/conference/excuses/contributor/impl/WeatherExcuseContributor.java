@@ -18,7 +18,7 @@ import java.util.*;
 
 @Slf4j
 @Component
-@Order(10)
+@Order(25)
 @RequiredArgsConstructor
 public class WeatherExcuseContributor implements ExcuseContributor {
 

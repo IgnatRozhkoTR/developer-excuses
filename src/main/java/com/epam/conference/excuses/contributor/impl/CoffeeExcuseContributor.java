@@ -18,7 +18,7 @@ import static com.epam.conference.excuses.enums.CoffeeLevel.EMPTY;
 
 @Slf4j
 @Component
-@Order(40)
+@Order(999)
 @RequiredArgsConstructor
 public class CoffeeExcuseContributor implements ExcuseContributor {
 
@@ -53,7 +53,7 @@ public class CoffeeExcuseContributor implements ExcuseContributor {
 
     @Override
     public Set<ExcuseCategory> getSupportedCategories() {
-        return Set.of(ExcuseCategory.BUG, ExcuseCategory.DEADLINE, ExcuseCategory.MEETING);
+        return Set.of(ExcuseCategory.DEADLINE, ExcuseCategory.MEETING);
     }
 
     private CoffeeLevel determineCoffeeLevel() {

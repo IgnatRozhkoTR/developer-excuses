@@ -6,7 +6,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public record ApiProperties(
     boolean demoMode,
     Weather weather,
-    GitHub github
+    GitHub github,
+    GoogleCloud googleCloud,
+    Solar solar
 ) {
 
     public record Weather(
@@ -18,6 +20,20 @@ public record ApiProperties(
     ) {}
     
     public record GitHub(
+        String baseUrl,
+        Integer timeoutSeconds,
+        Integer retryAttempts,
+        Long retryDelayMillis
+    ) {}
+    
+    public record GoogleCloud(
+        String baseUrl,
+        Integer timeoutSeconds,
+        Integer retryAttempts,
+        Long retryDelayMillis
+    ) {}
+    
+    public record Solar(
         String baseUrl,
         Integer timeoutSeconds,
         Integer retryAttempts,

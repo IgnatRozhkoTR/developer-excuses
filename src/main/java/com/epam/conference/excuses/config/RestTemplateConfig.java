@@ -30,4 +30,22 @@ public class RestTemplateConfig {
             .setReadTimeout(java.time.Duration.ofSeconds(apiProperties.github().timeoutSeconds()))
             .build();
     }
+    
+    @Bean
+    public RestTemplate googleCloudApiRestTemplate(RestTemplateBuilder builder) {
+        return builder
+            .rootUri(apiProperties.googleCloud().baseUrl())
+            .setConnectTimeout(java.time.Duration.ofSeconds(apiProperties.googleCloud().timeoutSeconds()))
+            .setReadTimeout(java.time.Duration.ofSeconds(apiProperties.googleCloud().timeoutSeconds()))
+            .build();
+    }
+    
+    @Bean
+    public RestTemplate solarApiRestTemplate(RestTemplateBuilder builder) {
+        return builder
+            .rootUri(apiProperties.solar().baseUrl())
+            .setConnectTimeout(java.time.Duration.ofSeconds(apiProperties.solar().timeoutSeconds()))
+            .setReadTimeout(java.time.Duration.ofSeconds(apiProperties.solar().timeoutSeconds()))
+            .build();
+    }
 }

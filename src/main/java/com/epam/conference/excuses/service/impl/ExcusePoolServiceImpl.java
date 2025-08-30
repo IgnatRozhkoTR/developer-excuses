@@ -1,8 +1,10 @@
 package com.epam.conference.excuses.service.impl;
 
 import com.epam.conference.excuses.config.properties.ExcusePoolProperties;
+import com.epam.conference.excuses.enums.DataCenterStatus;
 import com.epam.conference.excuses.enums.ExcuseCategory;
 import com.epam.conference.excuses.enums.GitHubStatus;
+import com.epam.conference.excuses.enums.SolarActivityLevel;
 import com.epam.conference.excuses.enums.TimeCondition;
 import com.epam.conference.excuses.enums.WeatherCondition;
 import com.epam.conference.excuses.service.ExcusePoolService;
@@ -42,6 +44,18 @@ public class ExcusePoolServiceImpl implements ExcusePoolService {
     @Override
     public String getTimeExcuse(TimeCondition condition) {
         List<String> excuses = excusePoolProperties.getByTime(condition);
+        return randomService.getRandomElement(excuses);
+    }
+
+    @Override
+    public String getSolarExcuse(SolarActivityLevel level) {
+        List<String> excuses = excusePoolProperties.getBySolar(level);
+        return randomService.getRandomElement(excuses);
+    }
+
+    @Override
+    public String getDataCenterExcuse(DataCenterStatus status) {
+        List<String> excuses = excusePoolProperties.getByDataCenter(status);
         return randomService.getRandomElement(excuses);
     }
     

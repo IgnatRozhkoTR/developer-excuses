@@ -19,7 +19,7 @@ import java.util.Set;
 
 @Slf4j
 @Component
-@Order(30)
+@Order(35)
 @RequiredArgsConstructor
 public class TimeBasedExcuseContributor implements ExcuseContributor {
 
