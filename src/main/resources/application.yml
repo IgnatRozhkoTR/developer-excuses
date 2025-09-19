@@ -39,6 +39,8 @@ time:
       end: "01:00"
 
 excuses:
+  processing:
+    key-separator: "_"
   pools:
     category:
       DEPLOYMENT:

@@ -18,26 +18,11 @@ public class ExcuseContextServiceImpl implements ExcuseContextService {
 
     @Override
     public ExcuseResponse buildResponse(ExcuseContext context) {
-
         List<ExcuseEntry> excuses = context.getExcuses();
         String selectedExcuse = selectPrimaryExcuse(excuses);
-
-        List<String> alternativeExcuses = excuses.stream()
-                                                 .map(ExcuseEntry::excuse)
-                                                 .filter(Objects::nonNull)
-                                                 .filter(excuse -> !excuse.equals(selectedExcuse))
-                                                 .toList();
-        ExcuseCategory category = context.getRequestedCategory() != null
-                ? context.getRequestedCategory()
-                : ExcuseCategory.GENERAL;
-
-        Map<String, List<String>> conditionsForResponse = context.getConditions().entrySet().stream()
-                .collect(Collectors.toMap(
-                    Map.Entry::getKey,
-                    entry -> List.of(entry.getValue()),
-                    (existing, replacement) -> existing,
-                    TreeMap::new
-                ));
+        List<String> alternativeExcuses = buildAlternativeExcuses(excuses, selectedExcuse);
+        ExcuseCategory category = determineCategory(context);
+        Map<String, List<String>> conditionsForResponse = buildConditionsMap(context.getConditions());
 
         return ExcuseResponse.builder()
                              .excuse(selectedExcuse)
@@ -45,6 +30,30 @@ public class ExcuseContextServiceImpl implements ExcuseContextService {
                              .conditions(conditionsForResponse)
                              .alternativeExcuses(alternativeExcuses)
                              .build();
+    }
+
+    private List<String> buildAlternativeExcuses(List<ExcuseEntry> excuses, String primaryExcuse) {
+        return excuses.stream()
+                      .map(ExcuseEntry::excuse)
+                      .filter(Objects::nonNull)
+                      .filter(excuse -> !excuse.equals(primaryExcuse))
+                      .toList();
+    }
+
+    private ExcuseCategory determineCategory(ExcuseContext context) {
+        return context.getRequestedCategory() != null
+                ? context.getRequestedCategory()
+                : ExcuseCategory.GENERAL;
+    }
+
+    private Map<String, List<String>> buildConditionsMap(Map<String, String> conditions) {
+        return conditions.entrySet().stream()
+                .collect(Collectors.toMap(
+                    Map.Entry::getKey,
+                    entry -> List.of(entry.getValue()),
+                    (existing, replacement) -> existing,
+                    TreeMap::new
+                ));
     }
 
     private String selectPrimaryExcuse(List<ExcuseEntry> excuses) {
